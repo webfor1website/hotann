@@ -309,8 +309,255 @@
 
         .main-content {
             width: 100%;
-            height: 100%;
+            min-height: 100vh;
             position: relative;
+            background: var(--bg-primary);
+        }
+
+        /* Professional Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 175, 240, 0.4);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 20px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: clamp(48px, 6vw, 72px);
+            font-weight: 900;
+            color: var(--accent-blue);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(0, 175, 240, 0.15);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-social a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--accent-blue);
         }
         
         .video-background {
@@ -1077,71 +1324,136 @@
         <!-- REAL TROLL PAGE (hidden until overlay clicked) -->
         <div id="troll-page">
         <div class="main-content">
-            <div class="video-background">
-                <iframe id="rick-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ&mute=1&controls=0&showinfo=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Build Something Extraordinary</h1>
+                    <p class="hero-subtitle">Empowering creators to connect, engage, and grow their communities with cutting-edge streaming technology.</p>
+                    <a href="#" class="hero-cta" onclick="revealTrollPage()">
+                        Get Started
+                        <span>→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">10M+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">500K+</div>
+                        <div class="stat-label">Creators</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">150+</div>
+                        <div class="stat-label">Countries</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose Us</h2>
+                    <p class="section-subtitle">Everything you need to grow your audience and monetize your content.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">�</div>
+                        <h3 class="feature-title">Lightning Fast</h3>
+                        <p class="feature-description">Ultra-low latency streaming with global CDN infrastructure for seamless viewer experience.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💎</div>
+                        <h3 class="feature-title">Premium Quality</h3>
+                        <p class="feature-description">Support for 4K HDR streaming with adaptive bitrate for all connection speeds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3 class="feature-title">Secure & Private</h3>
+                        <p class="feature-description">End-to-end encryption with advanced privacy controls for your content.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="feature-title">Advanced Analytics</h3>
+                        <p class="feature-description">Real-time insights and detailed reports to optimize your content strategy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 class="feature-title">Multiple Monetization</h3>
+                        <p class="feature-description">Subscriptions, tips, merchandise, and ads - all in one integrated platform.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3 class="feature-title">Global Community</h3>
+                        <p class="feature-description">Connect with creators and viewers from around the world in real-time.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Product</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Features</a></li>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">Integrations</a></li>
+                            <li><a href="#">API</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Status</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Legal</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Privacy</a></li>
+                            <li><a href="#">Terms</a></li>
+                            <li><a href="#">Cookies</a></li>
+                            <li><a href="#">Licenses</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-copyright">© 2024 HotAnn Streamy. All rights reserved.</div>
+                    <div class="footer-social">
+                        <a href="#">𝕏</a>
+                        <a href="#">in</a>
+                        <a href="#">▶️</a>
+                        <a href="#">📷</a>
+                    </div>
+                </div>
+            </footer>
+
+            <!-- Hidden Troll Elements (triggered by CTA click) -->
+            <div class="video-background" style="display: none;">
+                <iframe id="rick-video" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
             </div>
-            <div class="content">
-                <p class="message">This streamer is TOO WHOLESOME for OnlyFans!</p>
-                <p class="eggplant">🍆</p>
-                <button class="fake-button-main" onclick="alert('Trolled! No OnlyFans here. Go watch some wholesome Twitch streams instead!')">Subscribe Now</button>
-            </div>
-            <div class="flying-elements">
-                <div class="flying-item" style="top:10%;left:15%;animation-duration:14s;">🍌🍌🍌</div>
-                <div class="flying-item" style="top:25%;left:40%;animation-duration:11s;">🐐 MEEEEEH</div>
-                <div class="flying-item" style="top:45%;left:65%;animation-duration:16s;">🤡🤡🤡</div>
-                <div class="flying-item" style="top:60%;left:25%;animation-duration:13s;">🤯💥</div>
-                <div class="flying-item" style="top:75%;left:80%;animation-duration:18s;">L + ratio</div>
-                <div class="flying-item" style="top:15%;left:55%;animation-duration:19s;">😾</div>
-                <div class="flying-item" style="top:85%;left:35%;animation-duration:15s;">skill issue</div>
-            </div>
-            <div class="loading-bar"></div>
-            <div class="confetti" id="confetti"></div>
-            <div class="links-section">
-                <a href="https://streamelements.com/hot_ann_streamy/tip" class="link-icon">
-                    <span>💸</span>
-                    <span class="link-label">Tip</span>
-                </a>
-                <a href="https://www.twitch.tv/hot_ann_streamy" class="link-icon">
-                    <span>🎥</span>
-                    <span class="link-label">Twitch</span>
-                </a>
-                <a href="https://www.patreon.com/hot_ann_streamy" class="link-icon">
-                    <span>⭐</span>
-                    <span class="link-label">Patreon</span>
-                </a>
-                <a href="https://www.youtube.com/channel/UCPefLFDiJRm1RJDVqZ5HklQ" class="link-icon">
-                    <span>▶️</span>
-                    <span class="link-label">YouTube</span>
-                </a>
-                <a href="https://throne.com/hot_ann_streamy" class="link-icon">
-                    <span>👑</span>
-                    <span class="link-label">Throne</span>
-                </a>
-                <a href="https://www.paypal.com/donate/?hosted_button_id=VQDGB7JBM6YWU" class="link-icon">
-                    <span>💰</span>
-                    <span class="link-label">PayPal</span>
-                </a>
-                <a href="https://kick.com/hot_ann_streamy" class="link-icon">
-                    <span>🦵</span>
-                    <span class="link-label">Kick</span>
-                </a>
-                <a href="https://discord.com/invite/yf35e5kBtc" class="link-icon">
-                    <span>💬</span>
-                    <span class="link-label">Discord</span>
-                </a>
-                <a href="https://www.instagram.com/hot_ann_streamy/" class="link-icon">
-                    <span>📷</span>
-                    <span class="link-label">Instagram</span>
-                </a>
-                <a href="https://www.tiktok.com/@hot_ann_streamy" class="link-icon">
-                    <span>🎵</span>
-                    <span class="link-label">TikTok</span>
-                </a>
-                <a href="https://x.com/Hot_Ann_Streamy" class="link-icon">
-                    <span>🐦</span>
-                    <span class="link-label">X</span>
-                </a>
-            </div>
+            <div class="confetti" id="confetti" style="display: none;"></div>
         </div>
     </div>
 
@@ -1152,6 +1464,10 @@
             
             // Show troll page
             document.getElementById('troll-page').style.display = 'flex';
+            
+            // Show troll elements
+            document.querySelector('.video-background').style.display = 'block';
+            document.getElementById('confetti').style.display = 'block';
             
             // Start Rick Roll
             document.getElementById('rick-video').src = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ&mute=0&controls=0&rel=0';
