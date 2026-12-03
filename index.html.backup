@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnlyFans</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔞</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --accent-blue: #00AFF0;
+            --accent-blue-dark: #0084C7;
+            --accent-pink: #ff69b4;
+            --accent-pink-dark: #ff1493;
+            --accent-green: #00d4a8;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: rgba(255, 255, 255, 0.1);
+            --gradient-blue: linear-gradient(135deg, #00AFF0 0%, #0084C7 100%);
+            --gradient-pink: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            --gradient-green: linear-gradient(135deg, #00d4a8 0%, #00ff88 100%);
+        }
+        
+        body {
+            overflow: hidden;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            text-align: center;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="20" font-size="20">🍆</text></svg>'), auto;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* FAKE ONLYFANS OVERLAY */
+        #onlyfans-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-blue);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #onlyfans-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+        
+        .onlyfans-container {
+            background: white;
+            padding: 48px 56px;
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            max-width: 440px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .onlyfans-logo {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        
+        .onlyfans-tagline {
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 32px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+        
+        .fake-input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 10px 0;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            background: #f9fafb;
+            color: #374151;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .fake-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 175, 240, 0.1);
+        }
+        
+        .fake-button {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 16px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 175, 240, 0.3);
+        }
+
+        .fake-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 175, 240, 0.4);
+        }
+        
+        .fake-oauth {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .fake-oauth-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #e5e7eb;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: white;
+            color: #374151;
+            transition: all 0.2s ease;
+        }
+
+        .fake-oauth-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+        
+        .click-hint {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.98);
+            color: #374151;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            animation: pulse-hint 2s infinite;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+        
+        @keyframes pulse-hint {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* REAL TROLL PAGE (hidden until click) */
+        #troll-page {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .container {
+            flex: 1;
+            position: relative;
+        }
+        
+        .sidebar {
+            width: 340px;
+            background: linear-gradient(180deg, rgba(10, 10, 15, 0.98) 0%, rgba(20, 20, 30, 0.95) 100%);
+            padding: 0;
+            overflow-y: auto;
+            border-right: 1px solid var(--border);
+            max-height: 100vh;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 60px rgba(255, 105, 180, 0.15);
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gradient-pink);
+            border-radius: 4px;
+        }
+        
+        .sidebar.right {
+            border-left: 1px solid var(--border);
+            border-right: none;
+        }
+        
+        .sidebar-header {
+            background: var(--gradient-pink);
+            padding: 28px 24px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 24px rgba(255, 20, 147, 0.3);
+        }
+        
+        .sidebar-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .sidebar-content {
+            padding: 24px;
+        }
+        
+        .weather-item {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.12), rgba(0, 255, 200, 0.06));
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 212, 170, 0.25);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 12px rgba(0, 212, 170, 0.08);
+        }
+        
+        .weather-item:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 255, 200, 0.12));
+            transform: translateX(6px) scale(1.02);
+            box-shadow: 0 4px 20px rgba(0, 212, 170, 0.2);
+            border-color: rgba(0, 212, 170, 0.5);
+        }
+        
+        .weather-left {
+            flex: 1;
+        }
+        
+        .weather-city {
+            font-weight: 700;
+            color: var(--accent-green);
+            font-size: 15px;
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+        
+        .weather-temp {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .weather-condition {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: capitalize;
+            font-weight: 500;
+        }
+        
+        .weather-icon {
+            font-size: 32px;
+            margin-left: 12px;
+            filter: drop-shadow(0 2px 8px rgba(0, 212, 170, 0.3));
+        }
+        
+        .news-item {
+            margin-bottom: 12px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.12), rgba(255, 20, 147, 0.06));
+            border-radius: 14px;
+            border: 1px solid rgba(255, 105, 180, 0.25);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left;
+            box-shadow: 0 2px 12px rgba(255, 105, 180, 0.08);
+        }
+        
+        .news-item:hover {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.2), rgba(255, 20, 147, 0.12));
+            transform: translateX(-6px) scale(1.02);
+            box-shadow: 0 4px 20px rgba(255, 105, 180, 0.2);
+            border-color: rgba(255, 105, 180, 0.5);
+        }
+        
+        .news-item a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 13px;
+            line-height: 1.6;
+            display: block;
+            font-weight: 500;
+        }
+        
+        .news-item a:hover {
+            color: var(--accent-pink);
+        }
+        
+        .news-number {
+            display: inline-block;
+            background: var(--gradient-pink);
+            color: #fff;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-right: 8px;
+            font-size: 11px;
+            box-shadow: 0 2px 8px rgba(255, 20, 147, 0.3);
+        }
+        
+        .elon-section {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 105, 180, 0.15);
+        }
+        
+        .elon-section h4 {
+            color: var(--accent-pink);
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+        }
+        
+        .elon-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: rgba(255, 105, 180, 0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 105, 180, 0.15);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .elon-link:hover {
+            background: rgba(255, 105, 180, 0.15);
+            transform: translateX(6px);
+            border-color: rgba(255, 105, 180, 0.4);
+            box-shadow: 0 4px 16px rgba(255, 105, 180, 0.2);
+        }
+        
+        .elon-link span {
+            font-size: 18px;
+        }
+        
+        .elon-link-text {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .video-background iframe {
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .eggplant {
+            font-size: 160px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 10px 30px rgba(255, 105, 180, 0.5));
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .message {
+            font-size: clamp(28px, 5vw, 48px);
+            animation: flash 1s infinite;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            margin-bottom: 32px;
+            line-height: 1.3;
+        }
+        
+        @keyframes flash {
+            0% { color: #ff4444; }
+            50% { color: #ffdd44; }
+            100% { color: #ff4444; }
+        }
+        
+        .fake-button-main {
+            margin-top: 24px;
+            padding: 16px 40px;
+            font-size: 18px;
+            background: var(--gradient-pink);
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 24px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fake-button-main:hover {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(255, 20, 147, 0.5);
+        }
+        
+        .flying-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .flying-item {
+            position: absolute;
+            font-size: 60px;
+            animation: float-rotate 12s linear infinite;
+            white-space: nowrap;
+        }
+        
+        @keyframes float-rotate {
+            0% { transform: rotate(0deg) translateY(0); }
+            100% { transform: rotate(360deg) translateY(0); }
+        }
+        
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff0000, #ff69b4);
+            animation: fake-load 6s linear infinite;
+            z-index: 10;
+        }
+        
+        @keyframes fake-load {
+            0% { width: 0%; }
+            90% { width: 98%; }
+            100% { width: 98%; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 35px;
+            background: #ffd300;
+            opacity: 0;
+            animation: confetti-fall 6s linear forwards;
+        }
+        
+        .confetti-piece:nth-child(odd) { background: #ff69b4; }
+        .confetti-piece:nth-child(even) { background: #00ffff; }
+        .confetti-piece:nth-child(3n) { background: #ff00ff; }
+        
+        @keyframes confetti-fall {
+            0% { opacity: 1; transform: translateY(-100vh) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(120vh) rotate(1440deg); }
+        }
+        
+        .links-section {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background: rgba(10, 10, 15, 0.95);
+            padding: 16px 32px;
+            border-radius: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            max-width: calc(100vw - 48px);
+            overflow-x: auto;
+        }
+        
+        .link-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 36px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 48px;
+        }
+        
+        .link-icon:hover {
+            transform: translateY(-8px) scale(1.2);
+            filter: drop-shadow(0 0 20px var(--accent-pink));
+        }
+        
+        .link-label {
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        body {
+            animation: bg-pulse 8s infinite alternate;
+        }
+        
+        @keyframes bg-pulse {
+            0% { background-color: var(--bg-primary); }
+            100% { background-color: var(--bg-secondary); }
+        }
+
+        /* Live Status Bar */
+        .live-status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            color: #ef4444;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .viewer-count {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .viewer-count span {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 2px solid var(--border);
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .profile-verified {
+            color: var(--accent-blue);
+            font-size: 14px;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 8px;
+            display: flex;
+            gap: 4px;
+            z-index: 99;
+            animation: fadeIn 0.6s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-pink);
+            color: white;
+        }
+
+        /* Content Panels */
+        .content-panel {
+            display: none;
+            position: fixed;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 500px;
+            width: calc(100vw - 100px);
+            z-index: 98;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-panel:hover {
+            color: var(--text-primary);
+        }
+
+        /* Exclusive Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 8px 24px rgba(255, 105, 180, 0.2);
+        }
+
+        .content-thumb {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.2), rgba(255, 20, 147, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .content-info {
+            padding: 12px;
+        }
+
+        .content-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .content-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .lock-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* Chat Simulation */
+        .chat-container {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            animation: fadeInLeft 0.3s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .chat-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gradient-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .chat-content {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 2px;
+        }
+
+        .chat-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+        }
+
+        .chat-input button {
+            padding: 12px 20px;
+            background: var(--gradient-pink);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chat-input button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 90px;
+            right: 24px;
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            max-width: 320px;
+            z-index: 200;
+            animation: slideInRight 0.4s ease-out;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .notification-icon {
+            font-size: 20px;
+        }
+
+        .notification-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .notification-body {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .notification-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 280px;
+            }
+            
+            .links-section {
+                gap: 16px;
+                padding: 14px 24px;
+            }
+            
+            .link-icon {
+                font-size: 28px;
+            }
+            
+            .link-label {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .live-status-bar {
+                padding: 10px 16px;
+            }
+
+            .content-tabs {
+                top: 60px;
+                padding: 6px;
+            }
+
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 11px;
+            }
+
+            .content-panel {
+                top: 110px;
+                width: calc(100vw - 32px);
+                padding: 16px;
+            }
+            
+            .links-section {
+                bottom: 16px;
+                padding: 12px 20px;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .link-icon {
+                font-size: 24px;
+                min-width: 40px;
+            }
+            
+            .link-label {
+                font-size: 9px;
+            }
+            
+            .message {
+                font-size: 24px;
+            }
+            
+            .eggplant {
+                font-size: 100px;
+            }
+            
+            .fake-button-main {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+
+            .notification {
+                right: 16px;
+                left: 16px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FAKE ONLYFANS OVERLAY (shows first) -->
+    <div id="onlyfans-overlay" onclick="revealTrollPage()">
+        <div class="onlyfans-container">
+            <div class="onlyfans-logo">OnlyFans</div>
+            <div class="onlyfans-tagline">Sign up to support your<br>favorite creators</div>
+            
+            <input type="text" class="fake-input" placeholder="Email" disabled>
+            <input type="password" class="fake-input" placeholder="Password" disabled>
+            
+            <button class="fake-button">LOG IN</button>
+            
+            <div class="fake-oauth">
+                <button class="fake-oauth-btn">
+                    <span>𝕏</span> SIGN IN WITH X
+                </button>
+                <button class="fake-oauth-btn">
+                    <span>G</span> SIGN IN WITH GOOGLE
+                </button>
+            </div>
+        </div>
+        
+        <div class="click-hint">
+            👆 Click anywhere to continue
+        </div>
+    </div>
+
+    <!-- HIDDEN AUDIO -->
+    <audio id="rick-audio" loop preload="auto">
+        <source src="https://ia800304.us.archive.org/34/items/NeverGonnaGiveYouUp/jocofullinterview41.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- REAL TROLL PAGE (hidden until overlay clicked) -->
+    <div id="troll-page">
+        <!-- LIVE STATUS BAR -->
+        <div class="live-status-bar">
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                LIVE
+            </div>
+            <div class="viewer-count">
+                🌤️ Real-time Updates
+            </div>
+            <div class="profile-mini">
+                <div class="profile-avatar">🌅</div>
+                <div>
+                    <div class="profile-name">Daily Inspiration</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT TABS -->
+        <div class="content-tabs">
+            <button class="tab-btn active" onclick="switchTab('morning')">Morning</button>
+            <button class="tab-btn" onclick="switchTab('wellness')">Wellness</button>
+            <button class="tab-btn" onclick="switchTab('productivity')">Focus</button>
+        </div>
+
+        <!-- MORNING PANEL -->
+        <div class="content-panel active" id="morning-panel">
+            <div class="panel-header">
+                <div class="panel-title">🌅 Start Your Day Right</div>
+                <button class="close-panel" onclick="closePanel('morning-panel')">×</button>
+            </div>
+            <div style="padding: 10px 0;">
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--accent-green); font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Today's Morning Routine</h4>
+                    <div style="background: var(--bg-card); border-radius: 12px; padding: 16px; border: 1px solid var(--border);">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span style="font-size: 20px;">💧</span>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-primary);">Hydrate First</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Drink 16oz water before coffee</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span style="font-size: 20px;">🧘</span>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-primary);">5-Minute Stretch</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Simple mobility routine</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <span style="font-size: 20px;">📝</span>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-primary);">Set 3 Priorities</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">Write down your top 3 goals for today</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 20px;">☀️</span>
+                    <div>
+                        <div style="font-weight: 600; color: var(--text-primary);">Get Sunlight</div>
+                        <div style="font-size: 12px; color: var(--text-muted);">10-15 minutes of natural light</div>
+                    </div>
+                </div>
+            </div>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent-green); font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Quick Tip</h4>
+                    <div style="background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.3); border-radius: 12px; padding: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                        Avoid checking your phone for the first 30 minutes after waking up. This helps maintain cortisol levels and sets a calmer tone for your day.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WELLNESS PANEL -->
+        <div class="content-panel" id="wellness-panel">
+            <div class="panel-header">
+                <div class="panel-title">� Wellness Check</div>
+                <button class="close-panel" onclick="closePanel('wellness-panel')">×</button>
+            </div>
+            <div style="padding: 10px 0;">
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--accent-pink); font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Daily Wellness Habits</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="background: var(--bg-card); border-radius: 10px; padding: 14px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 24px; margin-bottom: 8px;">😴</div>
+                            <div style="font-weight: 600; font-size: 13px; color: var(--text-primary); margin-bottom: 4px;">7-9 Hours Sleep</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Aim for consistency</div>
+                        </div>
+                        <div style="background: var(--bg-card); border-radius: 10px; padding: 14px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 24px; margin-bottom: 8px;">🚶</div>
+                            <div style="font-weight: 600; font-size: 13px; color: var(--text-primary); margin-bottom: 4px;">10K Steps</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Daily movement goal</div>
+                        </div>
+                        <div style="background: var(--bg-card); border-radius: 10px; padding: 14px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 24px; margin-bottom: 8px;">🥗</div>
+                            <div style="font-weight: 600; font-size: 13px; color: var(--text-primary); margin-bottom: 4px;">Eat Whole Foods</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">Minimize processed</div>
+                        </div>
+                        <div style="background: var(--bg-card); border-radius: 10px; padding: 14px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 24px; margin-bottom: 8px;">🧠</div>
+                            <div style="font-weight: 600; font-size: 13px; color: var(--text-primary); margin-bottom: 4px;">Mental Break</div>
+                            <div style="font-size: 11px; color: var(--text-muted);">5 min every hour</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTIVITY PANEL -->
+        <div class="content-panel" id="productivity-panel">
+            <div class="panel-header">
+                <div class="panel-title">⚡ Focus & Productivity</div>
+                <button class="close-panel" onclick="closePanel('productivity-panel')">×</button>
+            </div>
+            <div style="padding: 10px 0;">
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--accent-blue); font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Pomodoro Technique</h4>
+                    <div style="background: var(--bg-card); border-radius: 12px; padding: 16px; border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 28px; font-weight: 700; color: var(--accent-blue);">25</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">min work</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 28px; font-weight: 700; color: var(--accent-green);">5</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">min break</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 28px; font-weight: 700; color: var(--accent-pink);">4</div>
+                                <div style="font-size: 11px; color: var(--text-muted);">cycles</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+                            Work in focused 25-minute intervals with 5-minute breaks. After 4 cycles, take a longer 15-30 minute break.
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent-blue); font-size: 14px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.1em;">Focus Tips</h4>
+                    <div style="background: rgba(0, 175, 240, 0.1); border: 1px solid rgba(0, 175, 240, 0.3); border-radius: 12px; padding: 16px; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">
+                        • Turn off notifications during focus blocks<br>
+                        • Use noise-canceling headphones or white noise<br>
+                        • Keep your workspace clean and organized<br>
+                        • Tackle your hardest task first thing
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>🌤️ Live Weather</h3>
+            </div>
+            <div class="sidebar-content">
+                <div id="weather-container"></div>
+                
+                <div class="elon-section">
+                    <h4>🚀 Elon's Empire</h4>
+                    <a href="https://www.tesla.com" target="_blank" class="elon-link">
+                        <span>⚡</span>
+                        <span class="elon-link-text">Tesla</span>
+                    </a>
+                    <a href="https://www.spacex.com" target="_blank" class="elon-link">
+                        <span>🚀</span>
+                        <span class="elon-link-text">SpaceX</span>
+                    </a>
+                    <a href="https://neuralink.com" target="_blank" class="elon-link">
+                        <span>🧠</span>
+                        <span class="elon-link-text">Neuralink</span>
+                    </a>
+                    <a href="https://x.ai" target="_blank" class="elon-link">
+                        <span>🤖</span>
+                        <span class="elon-link-text">xAI</span>
+                    </a>
+                    <a href="https://grok.x.ai" target="_blank" class="elon-link">
+                        <span>💬</span>
+                        <span class="elon-link-text">Grok</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="video-background">
+                <iframe id="rick-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ&mute=1&controls=0&showinfo=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <div class="content">
+                <p class="message">This streamer is TOO WHOLESOME for OnlyFans!</p>
+                <p class="eggplant">🍆</p>
+                <button class="fake-button-main" onclick="alert('Trolled! No OnlyFans here. Go watch some wholesome Twitch streams instead!')">Subscribe Now</button>
+            </div>
+            <div class="flying-elements">
+                <div class="flying-item" style="top:10%;left:15%;animation-duration:14s;">🍌🍌🍌</div>
+                <div class="flying-item" style="top:25%;left:40%;animation-duration:11s;">🐐 MEEEEEH</div>
+                <div class="flying-item" style="top:45%;left:65%;animation-duration:16s;">🤡🤡🤡</div>
+                <div class="flying-item" style="top:60%;left:25%;animation-duration:13s;">🤯💥</div>
+                <div class="flying-item" style="top:75%;left:80%;animation-duration:18s;">L + ratio</div>
+                <div class="flying-item" style="top:15%;left:55%;animation-duration:19s;">😾</div>
+                <div class="flying-item" style="top:85%;left:35%;animation-duration:15s;">skill issue</div>
+            </div>
+            <div class="loading-bar"></div>
+            <div class="confetti" id="confetti"></div>
+            <div class="links-section">
+                <a href="https://streamelements.com/hot_ann_streamy/tip" class="link-icon">
+                    <span>💸</span>
+                    <span class="link-label">Tip</span>
+                </a>
+                <a href="https://www.twitch.tv/hot_ann_streamy" class="link-icon">
+                    <span>🎥</span>
+                    <span class="link-label">Twitch</span>
+                </a>
+                <a href="https://www.patreon.com/hot_ann_streamy" class="link-icon">
+                    <span>⭐</span>
+                    <span class="link-label">Patreon</span>
+                </a>
+                <a href="https://www.youtube.com/channel/UCPefLFDiJRm1RJDVqZ5HklQ" class="link-icon">
+                    <span>▶️</span>
+                    <span class="link-label">YouTube</span>
+                </a>
+                <a href="https://throne.com/hot_ann_streamy" class="link-icon">
+                    <span>👑</span>
+                    <span class="link-label">Throne</span>
+                </a>
+                <a href="https://www.paypal.com/donate/?hosted_button_id=VQDGB7JBM6YWU" class="link-icon">
+                    <span>💰</span>
+                    <span class="link-label">PayPal</span>
+                </a>
+                <a href="https://kick.com/hot_ann_streamy" class="link-icon">
+                    <span>🦵</span>
+                    <span class="link-label">Kick</span>
+                </a>
+                <a href="https://discord.com/invite/yf35e5kBtc" class="link-icon">
+                    <span>💬</span>
+                    <span class="link-label">Discord</span>
+                </a>
+                <a href="https://www.instagram.com/hot_ann_streamy/" class="link-icon">
+                    <span>📷</span>
+                    <span class="link-label">Instagram</span>
+                </a>
+                <a href="https://www.tiktok.com/@hot_ann_streamy" class="link-icon">
+                    <span>🎵</span>
+                    <span class="link-label">TikTok</span>
+                </a>
+                <a href="https://x.com/Hot_Ann_Streamy" class="link-icon">
+                    <span>🐦</span>
+                    <span class="link-label">X</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="sidebar right">
+            <div class="sidebar-header">
+                <h3>� Daily Inspiration</h3>
+            </div>
+            <div class="sidebar-content">
+                <div id="quotes-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all panels
+            document.querySelectorAll('.content-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected panel
+            document.getElementById(tabName + '-panel').classList.add('active');
+            
+            // Activate clicked tab
+            event.target.classList.add('active');
+        }
+
+        function closePanel(panelId) {
+            document.getElementById(panelId).classList.remove('active');
+        }
+
+        // Weather & News data
+        const WEATHER = [
+            { name: 'New York', temp: 37, tempC: 3, condition: 'broken clouds', icon: '☁️' },
+            { name: 'Los Angeles', temp: 73, tempC: 23, condition: 'clear sky', icon: '☀️' },
+            { name: 'Chicago', temp: 38, tempC: 3, condition: 'clear sky', icon: '☀️' },
+            { name: 'Houston', temp: 68, tempC: 20, condition: 'scattered clouds', icon: '🌤️' },
+            { name: 'Phoenix', temp: 76, tempC: 24, condition: 'clear sky', icon: '☀️' },
+            { name: 'Miami', temp: 81, tempC: 27, condition: 'few clouds', icon: '🌤️' },
+            { name: 'Seattle', temp: 46, tempC: 8, condition: 'light rain', icon: '🌧️' },
+            { name: 'Denver', temp: 42, tempC: 6, condition: 'partly cloudy', icon: '⛅' },
+            { name: 'Boston', temp: 36, tempC: 2, condition: 'overcast clouds', icon: '☁️' },
+            { name: 'Atlanta', temp: 65, tempC: 18, condition: 'clear sky', icon: '☀️' },
+            { name: 'Las Vegas', temp: 71, tempC: 22, condition: 'clear sky', icon: '☀️' }
+        ];
+        
+        const QUOTES = [
+            { quote: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { quote: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+            { quote: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+            { quote: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+            { quote: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs" },
+            { quote: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+            { quote: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+            { quote: "Everything you've ever wanted is on the other side of fear.", author: "George Addair" },
+            { quote: "The mind is everything. What you think you become.", author: "Buddha" },
+            { quote: "Happiness is not something ready made. It comes from your own actions.", author: "Dalai Lama" }
+        ];
+        
+        function revealTrollPage() {
+            // Hide OnlyFans overlay
+            document.getElementById('onlyfans-overlay').style.display = 'none';
+            
+            // Show troll page
+            document.getElementById('troll-page').style.display = 'flex';
+            
+            // Start Rick Roll
+            document.getElementById('rick-video').src = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ&mute=0&controls=0&rel=0';
+            const audio = document.getElementById('rick-audio');
+            audio.volume = 0.8;
+            audio.play().then(() => {
+                console.log("🎵 Rick Roll activated!");
+            }).catch(e => {
+                setTimeout(() => audio.play(), 100);
+            });
+            
+            // Load content
+            loadWeather();
+            loadQuotes();
+            startTrolls();
+        }
+        
+        function loadWeather() {
+            let html = '';
+            WEATHER.forEach(w => {
+                html += `
+                    <div class="weather-item">
+                        <div class="weather-left">
+                            <div class="weather-city">${w.name}</div>
+                            <div class="weather-temp">${w.temp}°F / ${w.tempC}°C</div>
+                            <div class="weather-condition">${w.condition}</div>
+                        </div>
+                        <div class="weather-icon">${w.icon}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('weather-container').innerHTML = html;
+        }
+        
+        function loadQuotes() {
+            let html = '';
+            QUOTES.forEach((q, i) => {
+                html += `
+                    <div class="news-item">
+                        <span class="news-number">${i + 1}</span>
+                        <div style="color: var(--text-primary); font-size: 13px; line-height: 1.6; font-style: italic;">"${q.quote}"</div>
+                        <div style="color: var(--accent-pink); font-size: 11px; margin-top: 4px; font-weight: 600;">— ${q.author}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('quotes-container').innerHTML = html;
+        }
+        
+        function startTrolls() {
+            startConfetti();
+            startCursorTrail();
+            startFakeError();
+            startPageShake();
+            startColorInvert();
+        }
+
+        function startCursorTrail() {
+            document.addEventListener('mousemove', (e) => {
+                const trail = document.createElement('div');
+                trail.style.position = 'fixed';
+                trail.style.left = e.pageX - 20 + 'px';
+                trail.style.top = e.pageY - 20 + 'px';
+                trail.style.fontSize = '40px';
+                trail.textContent = Math.random() > 0.5 ? '🍆' : '🍌';
+                trail.style.animation = 'fadeOut 2s forwards';
+                trail.style.pointerEvents = 'none';
+                trail.style.zIndex = '999';
+                document.body.appendChild(trail);
+                setTimeout(() => trail.remove(), 2000);
+            });
+        }
+
+        function startFakeError() {
+            const errors = [
+                "ERROR 420: Too much chill detected 🌿",
+                "WARNING: Aura levels critical! 😎",
+                "ALERT: Your vibes are unmatched 🔥",
+                "SYSTEM: Ratio incoming... L + bozo",
+                "CRITICAL: Touch grass protocol activated 🏞️",
+                "ERROR 69: Nice... but also cringe 🤨",
+                "WARNING: Main character energy overload ⚡",
+                "ALERT: No cap detected fr fr 💯"
+            ];
+            setInterval(() => {
+                alert(errors[Math.floor(Math.random() * errors.length)]);
+            }, 18000);
+        }
+
+        function startConfetti() {
+            const container = document.getElementById('confetti');
+            for (let i = 0; i < 300; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 4 + 's';
+                piece.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                container.appendChild(piece);
+            }
+        }
+
+        function startPageShake() {
+            setInterval(() => {
+                document.body.style.animation = 'shake 0.6s';
+                setTimeout(() => document.body.style.animation = '', 600);
+            }, 12000);
+        }
+        
+        const shakeCSS = document.createElement('style');
+        shakeCSS.textContent = `@keyframes shake { 
+            0%, 100% { transform: translateX(0); } 
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-12px); } 
+            20%, 40%, 60%, 80% { transform: translateX(12px); } 
+        }`;
+        document.head.appendChild(shakeCSS);
+
+        function startColorInvert() {
+            setInterval(() => {
+                document.body.style.filter = 'invert(1) hue-rotate(180deg)';
+                setTimeout(() => document.body.style.filter = '', 1200);
+            }, 25000);
+        }
+
+        const fadeCSS = document.createElement('style');
+        fadeCSS.textContent = `@keyframes fadeOut { 
+            0% { opacity: 1; } 
+            100% { opacity: 0; transform: translateY(-50px); } 
+        }`;
+        document.head.appendChild(fadeCSS);
+    </script>
+</body>
+</html>
