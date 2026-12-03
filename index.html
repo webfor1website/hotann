@@ -80,6 +80,38 @@
             position: relative;
             z-index: 1;
             animation: fadeInUp 0.5s ease-out;
+            filter: blur(8px);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .continue-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            animation: fadeIn 0.6s ease-out 0.3s backwards;
+        }
+
+        .continue-button {
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 175, 240, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .continue-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 32px rgba(0, 175, 240, 0.5);
         }
         
         .onlyfans-header {
@@ -1170,7 +1202,7 @@
 </head>
 <body>
     <!-- FAKE ONLYFANS OVERLAY (shows first) -->
-    <div id="onlyfans-overlay" onclick="revealTrollPage()">
+    <div id="onlyfans-overlay">
         <div class="onlyfans-container">
             <div class="onlyfans-header">
                 <div class="onlyfans-logo">OnlyFans</div>
@@ -1224,6 +1256,10 @@
                 <a href="#">Privacy</a>
                 <a href="#">Help</a>
             </div>
+        </div>
+
+        <div class="continue-overlay">
+            <button class="continue-button" onclick="revealTrollPage()">Continue</button>
         </div>
     </div>
 
