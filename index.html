@@ -1503,9 +1503,9 @@
         function startTrolls() {
             startConfetti();
             startCursorTrail();
-            startFakeError();
             startPageShake();
             startColorInvert();
+            showInitialNotification();
         }
 
         function startCursorTrail() {
@@ -1524,20 +1524,26 @@
             });
         }
 
-        function startFakeError() {
-            const errors = [
-                "ERROR 420: Too much chill detected 🌿",
-                "WARNING: Aura levels critical! 😎",
-                "ALERT: Your vibes are unmatched 🔥",
-                "SYSTEM: Ratio incoming... L + bozo",
-                "CRITICAL: Touch grass protocol activated 🏞️",
-                "ERROR 69: Nice... but also cringe 🤨",
-                "WARNING: Main character energy overload ⚡",
-                "ALERT: No cap detected fr fr 💯"
-            ];
-            setInterval(() => {
-                alert(errors[Math.floor(Math.random() * errors.length)]);
-            }, 18000);
+        function showInitialNotification() {
+            setTimeout(() => {
+                const notifDiv = document.createElement('div');
+                notifDiv.className = 'notification';
+                notifDiv.innerHTML = `
+                    <button class="notification-close" onclick="this.parentElement.remove()">×</button>
+                    <div class="notification-header">
+                        <span class="notification-icon">💡</span>
+                        <span class="notification-title">Welcome!</span>
+                    </div>
+                    <div class="notification-body">Check out the daily tips in the tabs above!</div>
+                `;
+                document.body.appendChild(notifDiv);
+                
+                setTimeout(() => {
+                    notifDiv.style.opacity = '0';
+                    notifDiv.style.transform = 'translateX(100px)';
+                    setTimeout(() => notifDiv.remove(), 400);
+                }, 5000);
+            }, 3000);
         }
 
         function startConfetti() {
