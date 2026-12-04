@@ -110,6 +110,9 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
 #pl{list-style:none;max-height:44vh;overflow:auto;padding:6px}
 #pl li{display:flex;justify-content:space-between;padding:12px 14px;border-radius:10px;color:var(--mute);cursor:pointer}
 #pl li.on{background:rgba(145,70,255,.22);color:#fff}
+#probe{position:fixed;left:-9999px;top:0;width:400px;height:300px;pointer-events:none}
+#snd{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:97;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#snd[hidden]{display:none}
 .goat{position:fixed;bottom:12vh;left:0;z-index:96;pointer-events:none;font:800 clamp(1.5rem,4vw,2.8rem) var(--disp);color:#fff;text-shadow:0 0 24px var(--pink);animation:run 4s linear forwards}
 @keyframes run{from{transform:translateX(-35vw)}to{transform:translateX(130vw)}}
 
@@ -145,7 +148,7 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
   </div></nav>
 
   <header class="hero" id="top">
-    <div class="bg"><iframe id="rick" title="Background video" allow="autoplay; encrypted-media"></iframe></div>
+    <div class="bg"><div id="rick"></div></div>
     <div class="shade"></div>
     <div class="hero-in">
       <span class="eyebrow">Streamer</span>
@@ -198,6 +201,9 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
   <footer>Fan-made page. Not affiliated with or endorsed by OnlyFans.</footer>
 </div>
 
+<div id="probe" aria-hidden="true"></div>
+<button class="btn" id="snd" type="button" hidden>&#128266; Tap for sound</button>
+
 <div id="pal" hidden role="dialog" aria-modal="true" aria-label="Command palette">
   <div class="pb"><input id="pq" placeholder="Jump to…" autocomplete="off" aria-label="Search"><ul id="pl"></ul></div>
 </div>
@@ -219,7 +225,7 @@ var mq=$('mq');mq.innerHTML+=mq.innerHTML;
 function enter(e){
   if(done)return;done=true;
   var x=e&&e.clientX?e.clientX:innerWidth/2,y=e&&e.clientY?e.clientY:innerHeight/2;
-  $('rick').src='https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ&mute=0&controls=0&rel=0';
+  startRick();
   loadTwitch();document.body.classList.remove('lock');document.body.classList.add('in');
   if(reduce){gate.style.display='none';return}
   gate.style.clipPath='circle(150vmax at '+x+'px '+y+'px)';gate.offsetWidth;
@@ -229,6 +235,18 @@ function enter(e){
 }
 gate.addEventListener('click',enter);
 
+/* rick astley via the YouTube player API (with a tap-for-sound fallback) */
+var yt;
+function startRick(){
+  window.onYouTubeIframeAPIReady=function(){
+    yt=new YT.Player('rick',{videoId:'dQw4w9WgXcQ',playerVars:{autoplay:1,controls:0,rel:0,loop:1,playlist:'dQw4w9WgXcQ',playsinline:1,modestbranding:1,iv_load_policy:3},
+      events:{onReady:function(e){e.target.unMute();e.target.setVolume(100);e.target.playVideo();setTimeout(checkSound,2500)}}});
+  };
+  var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+}
+function checkSound(){try{if(yt.getPlayerState()!==1||yt.isMuted())$('snd').hidden=false}catch(e){$('snd').hidden=false}}
+$('snd').addEventListener('click',function(){try{yt.unMute();yt.setVolume(100);yt.playVideo()}catch(e){}$('snd').hidden=true});
+
 /* twitch: embed + live detection */
 function setLive(on){
   var b=$('watchBtn');$('liveBadge').hidden=!on;$('banner').hidden=on;
@@ -236,12 +254,13 @@ function setLive(on){
 }
 function loadTwitch(){
   var s=document.createElement('script');s.src='https://embed.twitch.tv/embed/v1.js';
-  s.onload=function(){try{
-    var em=new Twitch.Embed('embed',{width:'100%',height:'100%',channel:'hot_ann_streamy',layout:'video-with-chat',theme:'dark',autoplay:false,muted:true,parent:hosts});
-    em.addEventListener(Twitch.Embed.VIDEO_READY,function(){var p=em.getPlayer();
-      p.addEventListener(Twitch.Player.ONLINE,function(){setLive(true)});
-      p.addEventListener(Twitch.Player.OFFLINE,function(){setLive(false)})});
-  }catch(e){}};
+  s.onload=function(){
+    try{new Twitch.Embed('embed',{width:'100%',height:'100%',channel:'hot_ann_streamy',layout:'video-with-chat',theme:'dark',autoplay:false,muted:true,parent:hosts})}catch(e){}
+    try{var pr=new Twitch.Player('probe',{channel:'hot_ann_streamy',parent:hosts,width:400,height:300,autoplay:false,muted:true});
+      pr.addEventListener(Twitch.Player.ONLINE,function(){setLive(true)});
+      pr.addEventListener(Twitch.Player.OFFLINE,function(){setLive(false)});
+    }catch(e){}
+  };
   document.body.appendChild(s);
 }
 
