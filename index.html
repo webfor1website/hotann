@@ -99,9 +99,28 @@ h2.sec{font-family:var(--disp);font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing
 .t span,.t i{position:relative;color:var(--mute);font-size:.92rem;font-style:normal}
 .t i{position:absolute;top:18px;right:20px;font-size:1.2rem;color:#bf94ff}
 .s3{--s:3}.s4{--s:4}
-.t.hot{background:linear-gradient(135deg,rgba(145,70,255,.5),rgba(255,61,154,.3))}
 .grp{font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#bf94ff;margin:30px 0 12px}
 
+@property --a{syntax:'<color>';inherits:false;initial-value:#9146ff}
+@property --b{syntax:'<color>';inherits:false;initial-value:#ff3d9a}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.bento .t{--a:var(--a1);--b:var(--b1);border-color:rgba(255,255,255,.14);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a) 62%,transparent),color-mix(in srgb,var(--b) 36%,transparent));
+  transition:--a .6s,--b .6s,transform .25s,border-color .2s,box-shadow .35s}
+.bento .t:hover{--a:var(--a2);--b:var(--b2);border-color:rgba(255,255,255,.4);box-shadow:0 18px 55px color-mix(in srgb,var(--a2) 40%,transparent)}
+.t:nth-child(5n+1){--a1:#9146ff;--b1:#ff3d9a;--a2:#38f2e1;--b2:#9146ff}
+.t:nth-child(5n+2){--a1:#38f2e1;--b1:#3b82f6;--a2:#ff3d9a;--b2:#ffe45e}
+.t:nth-child(5n+3){--a1:#ff3d9a;--b1:#ff8a3d;--a2:#9146ff;--b2:#38f2e1}
+.t:nth-child(5n+4){--a1:#3b82f6;--b1:#9146ff;--a2:#ffe45e;--b2:#ff3d9a}
+.t:nth-child(5n+5){--a1:#22d3a6;--b1:#38f2e1;--a2:#ff3d9a;--b2:#9146ff}
+#fx{position:fixed;inset:0;z-index:3;pointer-events:none}
+.glow{position:fixed;left:0;top:0;width:520px;height:520px;z-index:3;pointer-events:none;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(145,70,255,.24),transparent 65%);opacity:0;transition:opacity .6s}
+.in .glow{opacity:1}
+.beam{padding:2px;border-radius:16px;background:conic-gradient(from var(--ang),transparent 0 62%,var(--pink),var(--purple),var(--cyan),transparent);animation:spin 5s linear infinite}
+.beam .box{border:0;border-radius:14px}
+.is-live .beam{background:conic-gradient(from var(--ang),transparent 0 55%,#e91916,#ff7a7a,transparent)}
+@keyframes spin{to{--ang:360deg}}
 footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:26px 20px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--mute);font-size:.85rem}
 
 #pal{position:fixed;inset:0;z-index:95;background:rgba(14,14,16,.7);backdrop-filter:blur(8px);display:grid;place-items:start center;padding:16vh 14px 0}
@@ -123,7 +142,7 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
 }
 @keyframes grow{to{transform:scaleX(1)}}
 @keyframes out{to{opacity:0;transform:translateY(-70px) scale(.95)}}
-@keyframes rv{from{opacity:0;transform:translateY(50px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;translate:0 50px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
 
 @media(max-width:860px){.menu,.kbd{display:none}.nav-in{justify-content:space-between}.stage{height:760px}
   .bento{grid-template-columns:1fr 1fr}.t,.s3,.s4{--s:1;min-height:120px}.t.hot,.s4{--s:2}}
@@ -131,7 +150,7 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
 </style>
 </head>
 <body class="lock">
-<i class="bar"></i><div class="aurora"></div><div class="grain"></div>
+<i class="bar"></i><div class="aurora"></div><div class="grain"></div><canvas id="fx"></canvas><div class="glow" id="glow"></div>
 
 <div id="gate">
   <div class="fake" aria-hidden="true"><div class="logo">OnlyFans</div><p>Sign up to support your<br>favorite creators</p><div class="f"></div><div class="f"></div><div class="b"></div></div>
@@ -169,7 +188,7 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
       <p class="sub rv">Watch, chat, and follow without leaving the page.</p>
       <div class="banner" id="banner" hidden><span>Offline right now. Follow on Twitch to get notified when the stream starts.</span>
         <a class="btn" href="https://www.twitch.tv/hot_ann_streamy" target="_blank" rel="noopener">Follow on Twitch</a></div>
-      <div class="box stage rv"><div id="embed"></div></div>
+      <div class="beam rv"><div class="box stage"><div id="embed"></div></div></div>
     </section>
 
     <section id="support">
@@ -212,7 +231,7 @@ footer{position:relative;z-index:4;max-width:1200px;margin:90px auto 0;padding:2
 (function(){
 var $=function(i){return document.getElementById(i)},
 hosts=['hotannstreamyonlyfans.com','www.hotannstreamyonlyfans.com','stalwart-frangollo-deb7c8.netlify.app'],
-reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,gate=$('gate'),done=false,mx=0,my=0,raf=0,letters=[];
+reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,gate=$('gate'),done=false,mx=-999,my=-999,raf=0,letters=[];
 
 /* kinetic headline */
 var h=$('name'),txt=h.textContent;h.setAttribute('aria-label',txt);h.textContent='';
@@ -226,7 +245,7 @@ function enter(e){
   if(done)return;done=true;
   var x=e&&e.clientX?e.clientX:innerWidth/2,y=e&&e.clientY?e.clientY:innerHeight/2;
   startRick();
-  loadTwitch();document.body.classList.remove('lock');document.body.classList.add('in');
+  loadTwitch();document.body.classList.remove('lock');document.body.classList.add('in');if(!reduce)fxStart();
   if(reduce){gate.style.display='none';return}
   gate.style.clipPath='circle(150vmax at '+x+'px '+y+'px)';gate.offsetWidth;
   gate.style.transition='clip-path 1s cubic-bezier(.7,0,.2,1)';
@@ -269,7 +288,7 @@ function tick(){raf=0;letters.forEach(function(l){var r=l.getBoundingClientRect(
   l.style.setProperty('--p',p.toFixed(2));l.style.setProperty('--x',(-dx*p*.18).toFixed(1)+'px');l.style.setProperty('--y',(-dy*p*.18).toFixed(1)+'px')})}
 if(!reduce){
   document.addEventListener('pointermove',function(e){
-    mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(tick);
+    mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(tick);$('glow').style.transform='translate3d('+(mx-260)+'px,'+(my-260)+'px,0)';
     var t=e.target.closest&&e.target.closest('.t');
     if(t){var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
       t.style.setProperty('--mx',px*100+'%');t.style.setProperty('--my',py*100+'%');
@@ -281,6 +300,34 @@ if(!reduce){
     var t=e.target.closest&&e.target.closest('.t');if(t&&!t.contains(e.relatedTarget))t.style.transform='';
     var m=e.target.closest&&e.target.closest('.mag');if(m&&!m.contains(e.relatedTarget))m.style.translate='';
   });
+}
+
+/* constellation background that reacts to the cursor */
+var fxOn=false;
+function fxStart(){
+  if(fxOn)return;fxOn=true;
+  var c=$('fx'),g=c.getContext('2d'),W,H,P=[],N;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;N=Math.min(90,Math.floor(W*H/18000));P=[];
+    for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  function line(a,b,d,r,col,al){g.strokeStyle='rgba('+col+','+(al*(1-d/r)).toFixed(3)+')';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+  function loop(){
+    if(!document.hidden){g.clearRect(0,0,W,H);
+      for(var i=0;i<N;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+        g.fillStyle='rgba(191,148,255,.7)';g.fillRect(a.x,a.y,2,2);
+        for(var j=i+1;j<N;j++){var b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120)line(a,b,d,120,'145,70,255',.28)}
+        var m=Math.hypot(a.x-mx,a.y-my);if(m<180)line(a,{x:mx,y:my},m,180,'255,61,154',.6)}}
+    requestAnimationFrame(loop)}
+  size();addEventListener('resize',size);loop();
+}
+
+/* decode effect on section titles */
+var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+';
+function scr(el){var t=el.textContent,f=0,iv=setInterval(function(){f++;
+  el.textContent=t.split('').map(function(c,i){return i<f/2?c:CH.charAt(Math.random()*CH.length|0)}).join('');
+  if(f>=t.length*2){clearInterval(iv);el.textContent=t}},35)}
+if(!reduce&&'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){scr(e.target);io.unobserve(e.target)}})},{threshold:.8});
+  document.querySelectorAll('h2.sec').forEach(function(h){io.observe(h)});
 }
 
 /* command palette (Ctrl+K) */
