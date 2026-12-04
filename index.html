@@ -61,11 +61,16 @@ main section{max-width:1200px;margin:0 auto;padding:64px 20px 0}
 h2.sec{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .sub{color:var(--mute);margin-bottom:24px}
 
-.watch{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}
 .box{background:#000;border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
-.player{aspect-ratio:16/9}
-.box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.chat{min-height:420px}
+.stage{height:min(78vh,640px);min-height:440px}
+#embed{position:absolute;inset:0}
+#embed iframe{width:100%;height:100%;border:0}
+.live{display:inline-flex;align-items:center;gap:6px;background:#e91916;color:#fff;font-size:.72rem;font-weight:800;
+  letter-spacing:.06em;padding:4px 9px;border-radius:4px}
+.live[hidden],.banner[hidden]{display:none}
+.btn.liveon{background:#e91916}.btn.liveon:hover{background:#c91513}
+.banner{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:12px;color:var(--mute)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;transition:border-color .15s,transform .15s}
@@ -82,7 +87,7 @@ footer{max-width:1200px;margin:72px auto 0;padding:26px 20px calc(36px + env(saf
   color:var(--mute);font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 
 @media(max-width:860px){
-  .watch{grid-template-columns:1fr}.chat{height:480px}
+  .stage{height:760px}
   .menu{display:none}.nav-in{justify-content:space-between}
 }
 </style>
@@ -102,6 +107,7 @@ footer{max-width:1200px;margin:72px auto 0;padding:26px 20px calc(36px + env(saf
   <nav>
     <div class="nav-in">
       <a class="brand" href="#top">Hot Ann <span>Streamy</span></a>
+      <span class="live" id="liveBadge" hidden>&#9679; LIVE</span>
       <div class="menu">
         <a href="#watch">Watch</a><a href="#support">Support</a><a href="#links">Links</a>
       </div>
@@ -117,7 +123,7 @@ footer{max-width:1200px;margin:72px auto 0;padding:26px 20px calc(36px + env(saf
       <h1>Hot Ann Streamy</h1>
       <p class="lead">Too wholesome for OnlyFans. Come hang out, watch the stream, and join the community.</p>
       <div class="cta">
-        <a class="btn" href="https://www.twitch.tv/hot_ann_streamy" target="_blank" rel="noopener">Watch on Twitch</a>
+        <a class="btn" id="watchBtn" href="https://www.twitch.tv/hot_ann_streamy" target="_blank" rel="noopener">Watch on Twitch</a>
         <a class="btn ghost" href="https://discord.com/invite/yf35e5kBtc" target="_blank" rel="noopener">Join the Discord</a>
       </div>
     </div>
@@ -126,11 +132,12 @@ footer{max-width:1200px;margin:72px auto 0;padding:26px 20px calc(36px + env(saf
   <main>
     <section id="watch">
       <h2 class="sec">Watch</h2>
-      <p class="sub">Catch the stream and chat right here.</p>
-      <div class="watch">
-        <div class="box player"><iframe id="twitch" title="Hot Ann Streamy on Twitch" allowfullscreen></iframe></div>
-        <div class="box chat"><iframe id="chat" title="Twitch chat"></iframe></div>
+      <p class="sub">Watch, chat, and follow without leaving the page.</p>
+      <div class="banner" id="banner" hidden>
+        <span>Offline right now. Follow on Twitch to get notified when the stream starts.</span>
+        <a class="btn" href="https://www.twitch.tv/hot_ann_streamy" target="_blank" rel="noopener">Follow on Twitch</a>
       </div>
+      <div class="box stage"><div id="embed"></div></div>
     </section>
 
     <section id="support">
@@ -166,14 +173,38 @@ footer{max-width:1200px;margin:72px auto 0;padding:26px 20px calc(36px + env(saf
 
 <script>
 (function(){
-  var parents='&parent=hotannstreamyonlyfans.com&parent=www.hotannstreamyonlyfans.com&parent=stalwart-frangollo-deb7c8.netlify.app';
+  var hosts=['hotannstreamyonlyfans.com','www.hotannstreamyonlyfans.com','stalwart-frangollo-deb7c8.netlify.app'];
   function enter(){
     document.getElementById('gate').style.display='none';
     document.getElementById('site').classList.add('on');
     // Rick Astley hero video, with sound (the click allows it)
     document.getElementById('rick').src='https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&loop=1&playlist=dQw4w9WgXcQ&mute=0&controls=0&rel=0';
-    document.getElementById('twitch').src='https://player.twitch.tv/?channel=hot_ann_streamy'+parents+'&autoplay=false&muted=true';
-    document.getElementById('chat').src='https://www.twitch.tv/embed/hot_ann_streamy/chat?darkpopout'+parents;
+    loadTwitch();
+  }
+
+  function setLive(on){
+    var btn=document.getElementById('watchBtn');
+    document.getElementById('liveBadge').hidden=!on;
+    document.getElementById('banner').hidden=on;
+    btn.textContent=on?'Watch live now':'Watch on Twitch';
+    btn.classList.toggle('liveon',on);
+  }
+
+  function loadTwitch(){
+    var s=document.createElement('script');
+    s.src='https://embed.twitch.tv/embed/v1.js';
+    s.onload=function(){
+      try{
+        var embed=new Twitch.Embed('embed',{width:'100%',height:'100%',channel:'hot_ann_streamy',
+          layout:'video-with-chat',theme:'dark',autoplay:false,muted:true,parent:hosts});
+        embed.addEventListener(Twitch.Embed.VIDEO_READY,function(){
+          var p=embed.getPlayer();
+          p.addEventListener(Twitch.Player.ONLINE,function(){setLive(true);});
+          p.addEventListener(Twitch.Player.OFFLINE,function(){setLive(false);});
+        });
+      }catch(e){}
+    };
+    document.body.appendChild(s);
   }
   document.getElementById('gate').addEventListener('click',enter);
 })();
